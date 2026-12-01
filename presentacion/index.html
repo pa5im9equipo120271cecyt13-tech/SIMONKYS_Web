@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación Proyecto Aula — SIMONKYS Tech & Cita Clara</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- BARRA DE CONTROL SUPERIOR TIPO PRESENTACIÓN -->
+    <header class="deck-topbar">
+        <div class="deck-brand">
+            <span class="dot-simonkys"></span>
+            <strong>SIMONKYS Tech</strong>
+            <span class="sep">/</span>
+            <span class="product-pill">Producto: Cita Clara</span>
+        </div>
+        <div class="deck-controls">
+            <span class="slide-counter" id="slideCounter">Diapositiva 1 / 21</span>
+            <button class="btn-control" id="prevSlide" title="Diapositiva anterior (Flecha Izquierda)">← Anterior</button>
+            <button class="btn-control btn-control-primary" id="nextSlide" title="Siguiente diapositiva (Flecha Derecha / Espacio)">Siguiente →</button>
+        </div>
+    </header>
+
+    <!-- BARRA DE PROGRESO SUPERIOR -->
+    <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DE DIAPOSITIVAS -->
+    <main class="slides-deck" id="slidesDeck">
+
+        <!-- =================================================================
+             DIAPOSITIVA 1: CARÁTULA OFICIAL
+             ================================================================= -->
+        <section class="slide slide-cover theme-hybrid active" data-slide="1">
+            <div class="cover-bg-grid"></div>
+            <div class="cover-glow-left"></div>
+            <div class="cover-glow-right"></div>
+
+            <div class="cover-center">
+                <div class="cover-product-block">
+                    <span class="mini-kicker-product">PRODUCTO</span>
+                    <h1 class="cover-title">Cita Clara</h1>
+                </div>
+
+                <div class="cover-divider"></div>
+
+                <div class="cover-company-block">
+                    <span class="mini-kicker-company">EMPRESA</span>
+                    <h2 class="cover-subtitle">SIMONKYS Tech <span class="asterisk">*</span> Proyecto Aula</h2>
+                </div>
+
+                <div class="cover-school-meta">
+                    <p class="school-name">CECyT 13 "Ricardo Flores Magón"</p>
+                    <p class="group-name">Grupo 5IM9 • Carrera de Informática</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             BLOQUE I: SIMONKYS TECH (LA EMPRESA)
+             ================================================================= -->
+
+        <!-- DIAPOSITIVA 2: ¿QUIÉNES SOMOS? -->
+        <section class="slide theme-simonkys" data-slide="2">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-simonkys">BLOQUE I • EMPRESA</span>
+                    <h2>¿Quiénes somos?</h2>
+                    <p class="lead">
+                        Somos un equipo de estudiantes del grupo <strong>5IM9</strong> de la carrera técnica en <strong>Informática</strong> en el CECyT 13 "Ricardo Flores Magón", unidos con el propósito de crear un emprendimiento tecnológico real: <strong>SIMONKYS Tech</strong>.
+                    </p>
+                    <p>
+                        Nos especializamos en el desarrollo de sistemas móviles y soluciones digitales eficientes y rentables para pequeñas y medianas empresas, facilitando su actualización e integración en el mundo digital mediante herramientas intuitivas y modernas.
+                    </p>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="Equipo de desarrollo SIMONKYS Tech">
+                        <span class="img-caption">Equipo de desarrollo SIMONKYS Tech — 5IM9 Informática</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 3: CONSOLIDACIÓN : DERECHO MERCANTIL -->
+        <section class="slide theme-simonkys" data-slide="3">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-simonkys">MARCO JURÍDICO</span>
+                    <h2>Consolidación : Derecho Mercantil</h2>
+                    <p class="lead">
+                        Tras analizar las estructuras legales vigentes en el eje de <strong>Sociedades Mercantiles</strong>, decidimos consolidar formalmente a <strong>SIMONKYS Tech</strong> bajo el régimen de <strong>Sociedad Anónima (S.A.)</strong>.
+                    </p>
+                    <p>
+                        Esta figura mercantil nos permite establecer una estructura formal de socios, delimitar responsabilidades legales, administrar el capital social de manera transparente y respaldar jurídicamente nuestras operaciones comerciales de desarrollo de software.
+                    </p>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame">
+                        <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=900&q=80" alt="Consolidación Sociedad Anónima">
+                        <span class="img-caption">Constitución como Sociedad Anónima (Espacio para evidencia/acta)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 4: MISIÓN Y VISIÓN (SIN IMAGEN) -->
+        <section class="slide theme-simonkys" data-slide="4">
+            <div class="slide-inner center-layout">
+                <span class="block-badge badge-simonkys">IDENTIDAD CORPORATIVA</span>
+                <h2>Misión y Visión</h2>
+                <div class="mv-cards">
+                    <article class="card-dark">
+                        <div class="card-num">01</div>
+                        <h3>Misión</h3>
+                        <p>
+                            Crear soluciones tecnológicas eficientes, accesibles y rentables para dar solución real a las problemáticas operativas de las empresas, impulsando su transformación digital con software confiable y de fácil adopción.
+                        </p>
+                    </article>
+                    <article class="card-dark card-highlight-blue">
+                        <div class="card-num">02</div>
+                        <h3>Visión</h3>
+                        <p>
+                            Consolidar una cultura de arduo trabajo colaborativo entre nuestro equipo de desarrollo y nuestros clientes, convirtiendo sus necesidades operativas en sistemas innovadores que generen valor continuo a largo plazo.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 5: OBJETIVO INMEDIATO -->
+        <section class="slide theme-simonkys" data-slide="5">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-simonkys">PRIMER PROYECTO COMERCIAL</span>
+                    <h2>Objetivo Inmediato</h2>
+                    <p class="lead">
+                        Como primer objetivo comercial de la empresa, nos propusimos desarrollar <strong>Cita Clara</strong>, una aplicación móvil y sistema multiplataforma diseñado para salones y jardines de eventos.
+                    </p>
+                    <p>
+                        El sistema automatiza la agendación de fechas, cotización de paquetes de servicios, control de invitados y generación de comprobantes digitales para clientes, personal de recepción y administración, sustituyendo procesos manuales por una gestión centralizada.
+                    </p>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame logo-showcase-frame">
+                        <!-- Reemplaza el src con el enlace directo a tu logotipo de SIMONKYS -->
+                        <img src="https://via.placeholder.com/420x420/0A192F/38BDF8?text=LOGO+SIMONKYS" alt="Logotipo Oficial SIMONKYS Tech" class="contain-img">
+                        <span class="img-caption">Identidad Oficial SIMONKYS Tech (Enlace al logo)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 6: REGISTRO DE APORTACIONES DE SOCIOS : CONTABILIDAD -->
+        <section class="slide theme-simonkys" data-slide="6">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-simonkys">GESTIÓN FINANCIERA</span>
+                    <h2>Registro de aportaciones de socios : Contabilidad</h2>
+                    <p class="lead">
+                        La unidad de aprendizaje de <strong>Contabilidad</strong> nos brindó las bases técnicas para registrar contablemente todo el esfuerzo y trabajo técnico realizado por cada socio, traduciéndolo a un valor monetario formal.
+                    </p>
+                    <p>
+                        De esta manera documentamos las aportaciones iniciales de capital y horas de ingeniería invertidas en el desarrollo del sistema, manteniendo un control claro del patrimonio y los recursos de la sociedad.
+                    </p>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80" alt="Registro contable de aportaciones">
+                        <span class="img-caption">Asientos contables y registro de aportaciones (Espacio para captura)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 7: CÓMO OPERAMOS : ORIENTACIÓN JUVENIL Y PROFESIONAL -->
+        <section class="slide theme-simonkys" data-slide="7">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-simonkys">CAPITAL HUMANO</span>
+                    <h2>Cómo operamos : Orientación Juvenil y Profesional</h2>
+                    <p class="lead">
+                        Dentro de <strong>SIMONKYS Tech</strong> otorgamos un valor fundamental a contar con una sólida <strong>cultura de calidad en la empresa</strong> en cada fase de nuestro trabajo.
+                    </p>
+                    <p>
+                        Identificamos la importancia estratégica de contar con <strong>personal certificado</strong> y capacitado en sus respectivas áreas técnicas; por ello, estructuramos nuestra organización con perfiles especializados que garantizan entregas profesionales y confiables.
+                    </p>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="Cultura de calidad y personal certificado">
+                        <span class="img-caption">Cultura de calidad y certificaciones del equipo (Espacio para evidencia)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 8: TABLA DE PERFILES IDÓNEOS -->
+        <section class="slide theme-simonkys" data-slide="8">
+            <div class="slide-inner center-layout">
+                <span class="block-badge badge-simonkys">ORIENTACIÓN JUVENIL Y PROFESIONAL</span>
+                <h2>Perfiles Idóneos del Equipo</h2>
+                <div class="table-wrapper-dark">
+                    <table class="profiles-table">
+                        <thead>
+                            <tr>
+                                <th>Rol / Puesto en SIMONKYS</th>
+                                <th>Perfil Idóneo y Competencias</th>
+                                <th>Responsabilidad Principal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Líder de Proyecto / Scrum Master</strong></td>
+                                <td>Liderazgo colaborativo, gestión ágil y comunicación asertiva.</td>
+                                <td>Coordinar sprints, tiempos de entrega y relación con el cliente.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Arquitecto de Software / Backend</strong></td>
+                                <td>Dominio de C#, .NET, patrones MVVM y lógica de negocio.</td>
+                                <td>Diseñar la arquitectura del sistema y la seguridad de datos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Administrador de Bases de Datos</strong></td>
+                                <td>Modelado relacional, SQL Server, SQLite y optimización.</td>
+                                <td>Garantizar la integridad, consultas y persistencia híbrida.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Diseñador UI/UX & Frontend</strong></td>
+                                <td>Diseño de interfaces móviles, XAML y experiencia de usuario.</td>
+                                <td>Crear pantallas intuitivas, identidad visual y prototipos.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Analista QA & Documentación</strong></td>
+                                <td>Pruebas funcionales, control de calidad y estándares UML.</td>
+                                <td>Validar módulos, detectar errores y mantener la documentación.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="table-hint">* Puedes ajustar las filas o integrar la captura exacta de tu archivo <code>proyecto_Aula_simonkys_tech</code>.</p>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 9: METODOLOGÍAS ÁGILES -->
+        <section class="slide theme-simonkys" data-slide="9">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-simonkys">DINÁMICA DE TRABAJO</span>
+                    <h2>Metodologías Ágiles</h2>
+                    <p class="lead">
+                        Operamos mediante metodologías ágiles manteniendo una comunicación constante tanto entre los colaboradores como con el cliente, trabajando por <strong>prototipos evolutivos</strong>.
+                    </p>
+                    <ul class="clean-list">
+                        <li><strong>SCRUM:</strong> Sprints semanales con reuniones diarias de 10 minutos y revisiones de avance.</li>
+                        <li><strong>Extreme Programming (XP):</strong> Programación en parejas, pruebas cruzadas e integración continua.</li>
+                        <li><strong>KANBAN:</strong> Control visual de tareas (Por planificar, Haciendo, En pruebas y Terminadas).</li>
+                        <li><strong>Enfoque Ágil:</strong> Entregas cortas y prototipos funcionales para retroalimentación rápida.</li>
+                    </ul>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame">
+                        <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=900&q=80" alt="Tablero Kanban y Metodologías Ágiles">
+                        <span class="img-caption">Tablero Kanban y flujo ágil del equipo (Espacio para captura)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             BLOQUE II: CITA CLARA (EL PRODUCTO)
+             ================================================================= -->
+
+        <!-- DIAPOSITIVA 10: PRESENTACIÓN DEL PRODUCTO — CITA CLARA -->
+        <section class="slide theme-citaclara" data-slide="10">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-citaclara">BLOQUE II • PRODUCTO</span>
+                    <h2>Cita Clara: Tu salón de eventos, organizado con claridad total</h2>
+                    <p class="lead">
+                        <strong>Cita Clara</strong> es la aplicación móvil multiplataforma que conecta a los clientes, al equipo operativo y a la administración de los salones de fiestas en un solo ecosistema digital.
+                    </p>
+                    <p>
+                        Permite explorar recintos y paquetes, reservar eventos en pocos clicks, gestionar solicitudes de cambio en tiempo real y emitir comprobantes digitales automáticos sin cruces de fechas ni papeleo.
+                    </p>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame frame-light">
+                        <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80" alt="Cita Clara App y Salones de Eventos">
+                        <span class="img-caption">Mockup principal de Cita Clara (Espacio para captura de la App)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 11: ¿POR QUÉ CITA CLARA? (SIN IMAGEN) -->
+        <section class="slide theme-citaclara" data-slide="11">
+            <div class="slide-inner center-layout">
+                <span class="block-badge badge-citaclara">JUSTIFICACIÓN DEL PRODUCTO</span>
+                <h2>¿Por qué Cita Clara?</h2>
+                <div class="single-focus-card">
+                    <p class="big-statement">
+                        Muchos salones de fiestas aún administran su disponibilidad en libretas físicas, agendas manuales o mensajes dispersos, lo que provoca <strong>empalmes de fechas, pérdida de cotizaciones y lentitud</strong> al atender a los clientes.
+                    </p>
+                    <p class="sub-statement">
+                        <strong>Cita Clara</strong> resuelve esta problemática brindando una opción <strong>rápida, eficiente y rentable</strong> de modernización que centraliza las reservaciones, automatiza el cálculo de servicios y profesionaliza la atención desde cualquier dispositivo.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 12: ¿PARA QUIÉN ESTÁ HECHA? (SIN IMAGEN) -->
+        <section class="slide theme-citaclara" data-slide="12">
+            <div class="slide-inner center-layout">
+                <span class="block-badge badge-citaclara">SEGMENTO DE MERCADO</span>
+                <h2>¿Para quién está hecha?</h2>
+                <p class="section-desc">
+                    Diseñada para negocios desactualizados que buscan modernizarse y centralizar sus operaciones de manera rápida y eficiente:
+                </p>
+                <div class="three-cols-cards">
+                    <article class="card-light">
+                        <span class="scale-pill">Chica Escala</span>
+                        <h3>Salones Locales y Terrazas</h3>
+                        <p>Recintos familiares o infantiles que desean dejar el papel y cotizar de forma ágil.</p>
+                    </article>
+                    <article class="card-light card-featured-sky">
+                        <span class="scale-pill">Mediana Escala</span>
+                        <h3>Salones Sociales y Jardines</h3>
+                        <p>Negocios con flujo constante de eventos que necesitan coordinar vendedores y paquetes.</p>
+                    </article>
+                    <article class="card-light">
+                        <span class="scale-pill">Gran Escala</span>
+                        <h3>Complejos y Múltiples Recintos</h3>
+                        <p>Empresas con varios salones que requieren centralización total de equipo y permisos.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 13: ¿CÓMO LO DESARROLLAMOS? (LÍNEA DE TIEMPO EN FILA) -->
+        <section class="slide theme-citaclara" data-slide="13">
+            <div class="slide-inner center-layout">
+                <span class="block-badge badge-citaclara">PROCESO DE INGENIERÍA</span>
+                <h2>¿Cómo lo desarrollamos?</h2>
+                <div class="timeline-row">
+                    <div class="timeline-step">
+                        <div class="step-circle">1</div>
+                        <h4>Planificación</h4>
+                        <p>Buscamos algunas necesidades reales de los salones de fiestas y definimos los requerimientos clave.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-circle">2</div>
+                        <h4>Diseño</h4>
+                        <p>Planificamos el desarrollo, estructuramos la arquitectura y documentamos las ideas y vistas.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-circle">3</div>
+                        <h4>Desarrollo</h4>
+                        <p>Seguimos las planeaciones establecidas para programar y documentar cada módulo de los sistemas.</p>
+                    </div>
+                    <div class="timeline-step">
+                        <div class="step-circle">4</div>
+                        <h4>Pruebas y Repetición</h4>
+                        <p>Comprobamos que los sistemas integrados funcionen y repetimos el proceso para corregir errores o implementar nuevas soluciones a otras necesidades.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 14: VIABILIDAD DEL SISTEMA : MICROECONOMÍA -->
+        <section class="slide theme-citaclara" data-slide="14">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-citaclara">ANÁLISIS ECONÓMICO</span>
+                    <h2>Viabilidad del sistema : Microeconomía</h2>
+                    <p class="lead">
+                        Apoyándonos en los temas vistos en <strong>Microeconomía</strong>, analizamos y calculamos nuestros costos fijos, costos variables e ingresos proyectados para determinar la viabilidad financiera del proyecto.
+                    </p>
+                    <p>
+                        Este estudio nos permitió establecer precios competitivos en el mercado, identificar el punto de equilibrio y proyectar el margen de ganancias esperado para la comercialización de <strong>Cita Clara</strong>.
+                    </p>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame frame-light">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80" alt="Tabla de costos e ingresos Microeconomía">
+                        <span class="img-caption">Tabla de costos, punto de equilibrio y ganancias (Espacio para datos)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 15: GRÁFICAS FINANCIERAS : CÁLCULO INTEGRAL -->
+        <section class="slide theme-citaclara" data-slide="15">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-citaclara">MODELADO MATEMÁTICO</span>
+                    <h2>Gráficas y análisis : Cálculo Integral</h2>
+                    <p class="lead">
+                        El <strong>Cálculo Integral</strong> nos proporcionó las herramientas matemáticas necesarias para calcular con precisión el comportamiento acumulado de los costos e ingresos del sistema.
+                    </p>
+                    <p>
+                        Además, nos ayudó a manejar y manipular la información monetaria y a obtener una visualización gráfica clara del comportamiento financiero del proyecto a lo largo del tiempo.
+                    </p>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame frame-light">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Gráficas de costos e ingresos Cálculo Integral">
+                        <span class="img-caption">Gráficas de acumulación de costos e ingresos (Espacio para gráficas)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 16: PLANIFICACIÓN DE SISTEMA : MODELADO DE SISTEMAS -->
+        <section class="slide theme-citaclara" data-slide="16">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-citaclara">ARQUITECTURA Y DISEÑO</span>
+                    <h2>Planificación de sistema : Modelado de Sistemas</h2>
+                    <p class="lead">
+                        Utilizando el estándar de <strong>diagramas UML</strong> (Casos de Uso, Clases, Secuencia y Actividades), planificamos y documentamos formalmente nuestros sistemas antes y durante su codificación.
+                    </p>
+                    <p>
+                        El modelado permitió visualizar las interacciones entre los tres roles del sistema (Cliente, Recepcionista y Administrador) y asegurar una estructura coherente en toda la aplicación.
+                    </p>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame frame-light">
+                        <img src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=900&q=80" alt="Diagramas UML Modelado de Sistemas">
+                        <span class="img-caption">Diagramas UML de casos de uso y secuencia (Espacio para diagrama)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 17: MANEJO DE INFORMACIÓN : BASE DE DATOS -->
+        <section class="slide theme-citaclara" data-slide="17">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-citaclara">PERSISTENCIA DE DATOS</span>
+                    <h2>Manejo de información : Base de Datos</h2>
+                    <p class="lead">
+                        Para poder almacenar, relacionar y manipular de forma segura toda la información operativa, integramos <strong>bases de datos relacionales</strong> directamente en el programa.
+                    </p>
+                    <p>
+                        Implementamos una arquitectura híbrida compatible con <strong>SQLite</strong> (almacenamiento local) y <strong>SQL Server</strong>, protegiendo las credenciales con cifrado y garantizando la integridad de cada reservación y catálogo.
+                    </p>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame frame-light">
+                        <img src="https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=900&q=80" alt="Base de Datos SQLite y SQL Server">
+                        <span class="img-caption">Gestor y consultas de Base de Datos (Espacio para captura)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 18: DIAGRAMA DE CLASES DE BASE DE DATOS -->
+        <section class="slide theme-citaclara" data-slide="18">
+            <div class="slide-inner center-layout">
+                <span class="block-badge badge-citaclara">ESTRUCTURA RELACIONAL</span>
+                <h2>Diagrama de Clases de Base de Datos</h2>
+                <div class="full-diagram-frame">
+                    <!-- Reemplaza el src con la imagen de tu Diagrama de Clases / Entidad-Relación -->
+                    <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80" alt="Diagrama de Clases de Base de Datos">
+                    <span class="img-caption">Espacio reservado para el Diagrama de Clases / Modelo Relacional de Cita Clara</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 19: PROGRAMACIÓN DE DISPOSITIVOS MÓVILES -->
+        <section class="slide theme-citaclara" data-slide="19">
+            <div class="slide-inner split-layout">
+                <div class="slide-text">
+                    <span class="block-badge badge-citaclara">CONSTRUCCIÓN DE LA APP</span>
+                    <h2>Desarrollo de la App : Programación de Dispositivos Móviles</h2>
+                    <p class="lead">
+                        Utilizamos los conocimientos y herramientas aprendidas en la materia de <strong>Programación de Dispositivos Móviles</strong>, integrándolos con los saberes de nuestras materias pasadas para darle tangibilidad real al producto.
+                    </p>
+                    <p>
+                        Desarrollamos la interfaz y lógica en <strong>.NET MAUI</strong> bajo el patrón <strong>MVVM</strong>, logrando una aplicación multiplataforma funcional con mapas interactivos de salones, calendario personalizado y envío automático de correos.
+                    </p>
+                </div>
+                <div class="slide-media">
+                    <div class="image-frame frame-light">
+                        <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=900&q=80" alt="Aplicación Móvil .NET MAUI Cita Clara">
+                        <span class="img-caption">Interfaz móvil funcional de Cita Clara (Espacio para captura)</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIAPOSITIVA 20: HERRAMIENTAS UTILIZADAS (LOGOS VECTORIALES INTEGRADOS) -->
+        <section class="slide theme-hybrid-dark" data-slide="20">
+            <div class="slide-inner center-layout">
+                <span class="block-badge badge-simonkys">STACK TECNOLÓGICO</span>
+                <h2>Herramientas Utilizadas</h2>
+                <p class="section-desc-dark">
+                    Ecosistema de desarrollo, control de versiones e infraestructura en la nube empleado para construir SIMONKYS Tech y Cita Clara:
+                </p>
+
+                <div class="tools-grid">
+                    <!-- Visual Studio IDE 2026 -->
+                    <div class="tool-card">
+                        <div class="tool-logo">
+                            <svg viewBox="0 0 128 128" width="64" height="64">
+                                <defs>
+                                    <linearGradient id="vsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#A855F7"/>
+                                        <stop offset="100%" stop-color="#6B21A8"/>
+                                    </linearGradient>
+                                </defs>
+                                <path fill="url(#vsGrad)" d="M92.6 10.4L48.4 51.2 21.8 30.8 10 36.7v54.6l11.8 5.9 26.6-20.4 44.2 40.8L118 107V21L92.6 10.4zm0 28.1v51L63.1 64l29.5-25.5zM23 48.2L38.9 64 23 79.8V48.2z"/>
+                            </svg>
+                        </div>
+                        <h3>Visual Studio IDE 2026</h3>
+                        <p>Entorno principal de desarrollo para .NET MAUI, C#, XAML y depuración multiplataforma.</p>
+                    </div>
+
+                    <!-- Git -->
+                    <div class="tool-card">
+                        <div class="tool-logo">
+                            <svg viewBox="0 0 128 128" width="64" height="64">
+                                <path fill="#F05032" d="M124.7 58.3L69.7 3.3c-3.2-3.2-8.3-3.2-11.5 0L46.8 14.7l14.5 14.5c3.4-1.1 7.2-.4 9.9 2.3 2.7 2.7 3.5 6.6 2.3 10l14 14c3.4-1.2 7.3-.4 10 2.3 3.8 3.8 3.8 9.9 0 13.7-3.8 3.8-9.9 3.8-13.7 0-2.8-2.8-3.6-7-2.1-10.5L68.6 48v34.4c.9.5 1.8 1.1 2.6 1.9 3.8 3.8 3.8 9.9 0 13.7-3.8 3.8-9.9 3.8-13.7 0-3.8-3.8-3.8-9.9 0-13.7.9-.9 2-1.6 3.2-2.1V47.5c-1.2-.5-2.3-1.2-3.2-2.1-2.9-2.9-3.6-7.1-2.1-10.6L41.1 20.5 3.3 58.3c-3.2 3.2-3.2 8.3 0 11.5l55 55c3.2 3.2 8.3 3.2 11.5 0l54.9-55c3.2-3.2 3.2-8.3 0-11.5z"/>
+                            </svg>
+                        </div>
+                        <h3>Git</h3>
+                        <p>Control de versiones distribuido para gestionar ramas, historial de cambios y trabajo colaborativo.</p>
+                    </div>
+
+                    <!-- GitHub -->
+                    <div class="tool-card">
+                        <div class="tool-logo">
+                            <svg viewBox="0 0 128 128" width="64" height="64">
+                                <path fill="#FFFFFF" fill-rule="evenodd" clip-rule="evenodd" d="M64 10C33.6 10 9 34.6 9 65c0 24.3 15.8 44.9 37.6 52.2 2.8.5 3.8-1.2 3.8-2.6 0-1.3-.1-5.6-.1-10.2-15.3 3.3-18.5-6.5-18.5-6.5-2.5-6.3-6.1-8-6.1-8-5-3.4.4-3.3.4-3.3 5.5.4 8.4 5.7 8.4 5.7 4.9 8.4 12.8 6 16 4.6.5-3.6 1.9-6 3.5-7.4-12.2-1.4-25-6.1-25-27.2 0-6 2.1-10.9 5.7-14.8-.6-1.4-2.5-7 .5-14.6 0 0 4.6-1.5 15.1 5.6 4.4-1.2 9.1-1.8 13.8-1.8 4.7 0 9.4.6 13.8 1.8 10.5-7.1 15.1-5.6 15.1-5.6 3 7.6 1.1 13.2.5 14.6 3.5 3.9 5.7 8.8 5.7 14.8 0 21.1-12.9 25.8-25.1 27.1 2 1.7 3.8 5.1 3.8 10.3 0 7.4-.1 13.4-.1 15.2 0 1.5 1 3.2 3.8 2.6C103.2 109.9 119 89.3 119 65c0-30.4-24.6-55-55-55z"/>
+                            </svg>
+                        </div>
+                        <h3>GitHub</h3>
+                        <p>Alojamiento de repositorios, revisión de Pull Requests y publicación oficial de Releases.</p>
+                    </div>
+
+                    <!-- Cloudflare -->
+                    <div class="tool-card">
+                        <div class="tool-logo">
+                            <svg viewBox="0 0 128 128" width="64" height="64">
+                                <path fill="#F38020" d="M98.4 76.2c.8-2.6 1.2-5.3 1.2-8.1 0-15.6-12.7-28.3-28.3-28.3-12.9 0-23.8 8.6-27.2 20.4-2.5-1.8-5.6-2.9-8.9-2.9-8.4 0-15.2 6.8-15.2 15.2 0 .9.1 1.8.2 2.7C12.3 76.9 6 83.8 6 92.2 6 101.5 13.5 109 22.8 109h73.6c10.8 0 19.6-8.8 19.6-19.6 0-9.6-6.9-17.6-16-19.2h-1.6z"/>
+                                <path fill="#FAAD3F" d="M103.5 64.5c-1.1 0-2.2.1-3.2.3 1.2 3.2 1.8 6.6 1.8 10.2 0 1.4-.1 2.8-.3 4.2 8.2 1.5 14.4 8.7 14.4 17.3 0 2.1-.4 4.1-1.1 6h4.9c7.7 0 14-6.3 14-14 0-7.2-5.4-13.1-12.4-13.9-.8-5.7-5.7-10.1-11.6-10.1h-6.5z"/>
+                            </svg>
+                        </div>
+                        <h3>Cloudflare</h3>
+                        <p>Despliegue web en Cloudflare Pages, Workers serverless y protección Zero Trust.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             DIAPOSITIVA 21: CIERRE — CONSIDERACIONES, LIMITACIONES Y AGRADECIMIENTOS
+             ================================================================= -->
+        <section class="slide slide-cover theme-hybrid" data-slide="21">
+            <div class="cover-bg-grid"></div>
+            <div class="slide-inner center-layout closing-slide">
+                <span class="block-badge badge-simonkys">CIERRE DE PRESENTACIÓN</span>
+                <h2>Consideraciones, Limitaciones y Trabajo a Futuro</h2>
+                
+                <div class="closing-grid">
+                    <div class="closing-box">
+                        <h3>Limitaciones Actuales y Proyección</h3>
+                        <p>
+                            Reconocemos que, al tratarse de un desarrollo semestral en constante evolución, existen módulos pensados para futuras iteraciones: la integración completa de pasarelas de pago en línea automatizadas, la migración definitiva de toda la infraestructura hacia <strong>Cloudflare D1</strong> y la publicación oficial en tiendas de aplicaciones móviles (Google Play y App Store).
+                        </p>
+                    </div>
+
+                    <div class="closing-box closing-thanks">
+                        <h3>¡Muchas Gracias!</h3>
+                        <p>
+                            Agradecemos profundamente a nuestros <strong>docentes, directivos, compañeros y familiares</strong> por su acompañamiento, retroalimentación y apoyo durante todo el desarrollo de este Proyecto Aula.
+                        </p>
+                        <div class="closing-signatures">
+                            <strong>SIMONKYS Tech</strong> • <span>Cita Clara</span> • <span>CECyT 13 — 5IM9 Informática</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- INDICADORES INFERIORES DE DIAPOSITIVAS -->
+    <footer class="deck-bottombar">
+        <div class="dots-nav" id="dotsNav"></div>
+        <div class="nav-hint">Usa las flechas <strong>← →</strong> o los botones superiores para navegar</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
