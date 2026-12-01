@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cita Clara — Plataforma Móvil de Gestión y Reservas para Salones de Eventos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- NAVBAR FLOTANTE -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#inicio" class="brand-logo" aria-label="Cita Clara Inicio">
+                <svg class="logo-svg" viewBox="0 0 120 120" width="42" height="42">
+                    <defs>
+                        <linearGradient id="navSkyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#38BDF8" />
+                            <stop offset="100%" stop-color="#0EA5E9" />
+                        </linearGradient>
+                    </defs>
+                    <rect x="20" y="24" width="76" height="72" rx="16" fill="url(#navSkyGrad)" />
+                    <rect x="27" y="44" width="62" height="45" rx="10" fill="#FFFFFF" />
+                    <rect x="38" y="16" width="8" height="16" rx="4" fill="#0284C7" />
+                    <rect x="70" y="16" width="8" height="16" rx="4" fill="#0284C7" />
+                    <rect x="36" y="55" width="28" height="5" rx="2.5" fill="#BAE6FD" />
+                    <rect x="36" y="65" width="18" height="5" rx="2.5" fill="#BAE6FD" />
+                    <circle cx="85" cy="85" r="18" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="4" />
+                    <path d="M 77 85 L 83 91 L 94 79" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M 102 12 Q 102 22 112 22 Q 102 22 102 32 Q 102 22 92 22 Q 102 22 102 12 Z" fill="#F59E0B" />
+                </svg>
+                <span class="brand-name">Cita <span>Clara</span></span>
+            </a>
+
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#que-es">¿Qué es?</a></li>
+                <li><a href="#para-quien">¿Para quién es?</a></li>
+                <li><a href="#que-hacer">Capacidades y Roles</a></li>
+                <li><a href="#descargar" class="btn-nav">Descargar App</a></li>
+                <li>
+                    <button class="theme-switch" id="themeSwitch" title="Cambiar modo claro/oscuro" aria-label="Cambiar tema">
+                        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HEADER / HERO CON CORTE PENTÁGONO DIAMANTE -->
+    <header class="hero-diamond" id="inicio">
+        <div class="hero-bg-image"></div>
+        <div class="hero-dark-overlay"></div>
+        
+        <!-- Figuras decorativas de diamante flotantes -->
+        <div class="diamond-accent diamond-1"></div>
+        <div class="diamond-accent diamond-2"></div>
+
+        <div class="container hero-content">
+            <div class="hero-badge">
+                <span class="sparkle-dot"></span>
+                Plataforma Multiplataforma de Gestión de Eventos
+            </div>
+            <h1>Tu salón de eventos, <br><span class="text-gradient">organizado con claridad total</span></h1>
+            <p class="hero-subtitle">
+                La plataforma y aplicación móvil integral que conecta a tus clientes, tu equipo operativo y la administración de tus salones en tiempo real.
+            </p>
+            <div class="hero-actions">
+                <a href="#descargar" class="btn-primary">
+                    <span>Descargar Cita Clara</span>
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M12 5v14M19 12l-7 7-7-7"/>
+                    </svg>
+                </a>
+                <a href="#que-hacer" class="btn-secondary-hero">Explorar Funciones</a>
+            </div>
+
+            <!-- Indicadores rápidos en cápsula de cristal -->
+            <div class="hero-stats-glass">
+                <div class="stat-item">
+                    <strong>100% Digital</strong>
+                    <span>Cotización y Reserva</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <strong>3 Roles</strong>
+                    <span>Clientes, Equipo y Admin</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <strong>4 Plataformas</strong>
+                    <span>Win, Android, Mac, iOS</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN 1: ¿QUÉ ES CITA CLARA? -->
+    <section class="section" id="que-es">
+        <div class="container">
+            <div class="what-is-grid">
+                <div class="what-is-text">
+                    <span class="section-tag">¿QUÉ ES CITA CLARA?</span>
+                    <h2>Una plataforma y aplicación móvil diseñada para transformar la gestión de tus eventos</h2>
+                    <p class="lead-p">
+                        <strong>Cita Clara</strong> es un ecosistema tecnológico y aplicación móvil integral que facilita a los salones de fiestas gestionar sus reservas, disponibilidad de fechas y catálogo de servicios ofrecidos desde un solo lugar.
+                    </p>
+                    <p class="body-p">
+                        Olvídate de las libretas físicas, las hojas de cálculo desactualizadas o las fechas duplicadas. Nuestro sistema sincroniza cada solicitud, paquete contratado y comprobante digital con la máxima transparencia tanto para el anfitrión del evento como para el dueño del recinto.
+                    </p>
+
+                    <div class="feature-pills">
+                        <div class="pill-card">
+                            <div class="pill-icon">📅</div>
+                            <div>
+                                <h4>Agenda Inteligente</h4>
+                                <p>Bloqueo y validación de horarios libre de colisiones.</p>
+                            </div>
+                        </div>
+                        <div class="pill-card">
+                            <div class="pill-icon">✨</div>
+                            <div>
+                                <h4>Catálogo de Servicios</h4>
+                                <p>Banquetes, música, decoración y extras personalizables.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta visual estilo Mockup App Cita Clara -->
+                <div class="what-is-visual">
+                    <div class="app-preview-card">
+                        <div class="preview-header">
+                            <span class="status-badge">● Reserva Confirmada</span>
+                            <span class="duration-tag">⏱ Duración oficial: 6 hrs</span>
+                        </div>
+                        <h3>Salón Imperial Cristal</h3>
+                        <p class="preview-sub">Sábado, 14 de Noviembre • 20:00 hrs</p>
+                        
+                        <div class="preview-services">
+                            <div class="service-row">
+                                <span>Banquete 3 Tiempos (150 inv.)</span>
+                                <strong>Incluido</strong>
+                            </div>
+                            <div class="service-row">
+                                <span>Iluminación Arquitectónica LED</span>
+                                <strong>Incluido</strong>
+                            </div>
+                            <div class="service-row">
+                                <span>DJ y Audio Profesional</span>
+                                <strong>Incluido</strong>
+                            </div>
+                        </div>
+
+                        <div class="preview-footer">
+                            <div>
+                                <small>Comprobante digital automático</small>
+                                <div class="preview-total">Folio #CC-20271</div>
+                            </div>
+                            <span class="check-circle">✓</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 2: ¿PARA QUIÉN ES? -->
+    <section class="section section-alt" id="para-quien">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">¿PARA QUIÉN ES?</span>
+                <h2>Adaptable a salones y jardines de eventos de cualquier escala</h2>
+                <p>
+                    Creado para recintos que requieren <strong>facilidad, automatización y centralización</strong> de todas sus operaciones diarias.
+                </p>
+            </div>
+
+            <div class="scale-grid">
+                <!-- Pequeña Escala -->
+                <article class="scale-card">
+                    <div class="scale-diamond-icon">
+                        <span>01</span>
+                    </div>
+                    <span class="scale-badge">Chica Escala</span>
+                    <h3>Salones Locales, Terrazas y Jardines Familiares</h3>
+                    <p>
+                        Ideal para espacios íntimos o de eventos infantiles que buscan dar el salto digital, eliminar el papeleo manual y ofrecer a sus clientes una imagen moderna y profesional desde el primer contacto.
+                    </p>
+                    <ul class="scale-list">
+                        <li>Control rápido de fechas disponibles</li>
+                        <li>Cotizaciones claras al instante</li>
+                        <li>Cero complicaciones técnicas</li>
+                    </ul>
+                </article>
+
+                <!-- Mediana Escala -->
+                <article class="scale-card scale-card-featured">
+                    <div class="featured-ribbon">Más Popular</div>
+                    <div class="scale-diamond-icon">
+                        <span>02</span>
+                    </div>
+                    <span class="scale-badge">Mediana Escala</span>
+                    <h3>Salones Sociales y Jardines de Eventos Consolidados</h3>
+                    <p>
+                        Perfecto para negocios con flujo constante de bodas, XV años y graduaciones que necesitan coordinar vendedores, paquetes de servicios adicionales y atención simultánea a prospectos.
+                    </p>
+                    <ul class="scale-list">
+                        <li>Automatización de reservas y correos</li>
+                        <li>Coordinación de personal de ventas</li>
+                        <li>Catálogo dinámico de servicios extra</li>
+                    </ul>
+                </article>
+
+                <!-- Gran Escala -->
+                <article class="scale-card">
+                    <div class="scale-diamond-icon">
+                        <span>03</span>
+                    </div>
+                    <span class="scale-badge">Gran Escala</span>
+                    <h3>Centros de Convenciones y Múltiples Recintos</h3>
+                    <p>
+                        Diseñado para complejos de alta capacidad o empresas que administran varios salones y jardines a la vez, exigiendo centralización absoluta de su equipo, permisos y métricas operativas.
+                    </p>
+                    <ul class="scale-list">
+                        <li>Centralización multi-salón en tiempo real</li>
+                        <li>Gestión jerárquica de equipo y permisos</li>
+                        <li>Auditoría completa de operaciones</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: ¿QUÉ SE PUEDE HACER? (3 ROLES DIRECTOS SIN BOTONES) -->
+    <section class="section" id="que-hacer">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">CAPACIDADES DEL SISTEMA</span>
+                <h2>¿Qué se puede hacer en Cita Clara?</h2>
+                <p>
+                    Nuestra arquitectura divide la experiencia en <strong>tres niveles de operación</strong> claramente definidos para brindar seguridad, agilidad y orden.
+                </p>
+            </div>
+
+            <div class="roles-grid">
+                <!-- ROL 1: CLIENTES -->
+                <div class="role-group" data-category="clientes">
+                    <div class="role-group-header">
+                        <span class="role-number">ROL 01</span>
+                        <h3>Experiencia para tus Clientes</h3>
+                        <p>Autonomía y transparencia para quienes buscan celebrar su próximo gran evento.</p>
+                    </div>
+                    <div class="role-cards-stack">
+                        <div class="capability-card">
+                            <div class="cap-icon">🏛️</div>
+                            <div>
+                                <h4>Exploración de Espacios y Paquetes</h4>
+                                <p>Permite a tus clientes y futuros clientes visualizar la información detallada de tus salones y servicios.</p>
+                            </div>
+                        </div>
+                        <div class="capability-card">
+                            <div class="cap-icon">⚡</div>
+                            <div>
+                                <h4>Reserva Ágil e Inmediata</h4>
+                                <p>Permite a tus futuros clientes reservar eventos con unos cuantos clicks, eligiendo fecha, hora e invitados.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROL 2: EQUIPO OPERATIVO -->
+                <div class="role-group" data-category="equipo">
+                    <div class="role-group-header">
+                        <span class="role-number">ROL 02</span>
+                        <h3>Herramientas para tu Equipo</h3>
+                        <p>Control operativo para recepcionistas, coordinadores y ejecutivos de atención.</p>
+                    </div>
+                    <div class="role-cards-stack">
+                        <div class="capability-card">
+                            <div class="cap-icon">📋</div>
+                            <div>
+                                <h4>Control y Seguimiento de Agenda</h4>
+                                <p>Permite a tu equipo gestionar las reservas de tus clientes de forma ordenada y sin cruces de horario.</p>
+                            </div>
+                        </div>
+                        <div class="capability-card">
+                            <div class="cap-icon">🤝</div>
+                            <div>
+                                <h4>Atención Presencial o Telefónica</h4>
+                                <p>Permite a tu equipo registrar reservas a nombre de otros cuando el cliente acude directamente al salón.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROL 3: ADMINISTRADOR / DUEÑO -->
+                <div class="role-group" data-category="admin">
+                    <div class="role-group-header">
+                        <span class="role-number">ROL 03</span>
+                        <h3>Control Total para Ti (Administrador)</h3>
+                        <p>Gobernanza completa sobre la infraestructura comercial y humana de tu negocio.</p>
+                    </div>
+                    <div class="role-cards-stack">
+                        <div class="capability-card">
+                            <div class="cap-icon">⚙️</div>
+                            <div>
+                                <h4>Configuración de Recintos y Catálogo</h4>
+                                <p>Te permite gestionar la información de tus salones y tus servicios, ajustando precios, capacidades y detalles.</p>
+                            </div>
+                        </div>
+                        <div class="capability-card">
+                            <div class="cap-icon">🛡️</div>
+                            <div>
+                                <h4>Administración de Personal y Accesos</h4>
+                                <p>Te permite gestionar a tu equipo, autorizando permisos, cuentas de colaboradores y niveles de acceso.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4 : GALERÍA MOSAICO DEL SISTEMA -->
+    <section class="section section-alt" id="galeria">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">VISTA PREVIA DEL SISTEMA</span>
+                <h2>Galería de Operación en Mòvil y Computadora</h2>
+                <p>
+                    Explora cómo luce Cita Clara en diferentes dispositivos. Interfaces limpias, modernas y adaptadas a tu flujo de trabajo.
+                </p>
+            </div>
+
+            <div class="gallery-mosaic">
+                <!-- Imagen 1: Estilo Desktop / Horizontal (Ocupa más ancho) -->
+                <div class="gallery-item gallery-desktop">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80" alt="Dashboard del Sistema en Computadora">
+                    <div class="gallery-caption">
+                        <span>Panel de Administración (Desktop)</span>
+                        <strong>Control Central de Reservas</strong>
+                    </div>
+                </div>
+
+                <!-- Imagen 2: Estilo Móvil / Vertical -->
+                <div class="gallery-item gallery-mobile">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=600&q=80" alt="App Móvil Cita Clara">
+                    <div class="gallery-caption">
+                        <span>Aplicación Móvil (.NET MAUI)</span>
+                        <strong>Calendario y Accesos</strong>
+                    </div>
+                </div>
+
+                <!-- Imagen 3: Estilo Móvil / Vertical -->
+                <div class="gallery-item gallery-mobile">
+                    <img src="https://images.unsplash.com/photo-1555421689-491a97ff2040?auto=format&fit=crop&w=600&q=80" alt="Detalle de Servicios en App">
+                    <div class="gallery-caption">
+                        <span>Catálogo de Servicios</span>
+                        <strong>Selección de Extras</strong>
+                    </div>
+                </div>
+
+                <!-- Imagen 4: Estilo Desktop / Horizontal -->
+                <div class="gallery-item gallery-desktop">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80" alt="Reportes y Facturación">
+                    <div class="gallery-caption">
+                        <span>Módulo de Facturación y Comprobantes</span>
+                        <strong>Reportes Financieros</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: DESCARGAR EL PROGRAMA (CÓDIGOS QR) -->
+    <section class="section section-download" id="descargar">
+        <div class="container">
+            <div class="section-header text-center">
+                <span class="section-tag">DESCARGA MULTIPLATAFORMA</span>
+                <h2>Lleva Cita Clara en todos tus dispositivos</h2>
+                <p>
+                    Escanea el código QR correspondiente a tu sistema operativo o haz clic en el botón de descarga directa para instalar la aplicación oficial desde nuestros <strong>GitHub Releases</strong>.
+                </p>
+            </div>
+
+            <div class="qr-grid">
+                <!-- Windows -->
+                <div class="qr-card">
+                    <div class="os-header">
+                        <div class="os-icon">
+                            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                                <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Windows</h3>
+                            <span>Desktop App (.exe / .msix)</span>
+                        </div>
+                    </div>
+                    <div class="qr-box" data-platform="windows">
+                        <!-- SVG QR Estilizado Dinámico -->
+                        <div class="qr-svg-container" id="qr-win"></div>
+                    </div>
+                    <span class="qr-hint">Escanea o descarga directo en PC</span>
+                    <a href="#descargar" class="btn-download-os" data-os="Windows">
+                        Descargar para Windows
+                    </a>
+                </div>
+
+                <!-- Android -->
+                <div class="qr-card">
+                    <div class="os-header">
+                        <div class="os-icon">
+                            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                                <path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993.0001.5511-.4482.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1367 1.0989L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3435-4.1021-2.6892-7.5743-6.1185-9.4396"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Android</h3>
+                            <span>quete Móvil (.apk)</span>
+                        </div>
+                    </div>
+                    <div class="qr-box" data-platform="android">
+                        <div class="qr-svg-container" id="qr-android"></div>
+                    </div>
+                    <span class="qr-hint">Apunta con la cámara de tu Android</span>
+                    <a href="#descargar" class="btn-download-os" data-os="Android">
+                        Descargar para Android
+                    </a>
+                </div>
+
+                <!-- macOS -->
+                <div class="qr-card">
+                    <div class="os-header">
+                        <div class="os-icon">
+                            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Mac</h3>
+                            <span>macOS Universal (.dmg / .pkg)</span>
+                        </div>
+                    </div>
+                    <div class="qr-box" data-platform="mac">
+                        <div class="qr-svg-container" id="qr-mac"></div>
+                    </div>
+                    <span class="qr-hint">Compatible con Apple Silicon & Intel</span>
+                    <a href="#descargar" class="btn-download-os" data-os="Mac">
+                        Descargar para Mac
+                    </a>
+                </div>
+
+                <!-- iPhone / iOS -->
+                <div class="qr-card">
+                    <div class="os-header">
+                        <div class="os-icon">
+                            <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                                <path d="M16.5 1h-9C6.12 1 5 2.12 5 3.5v17C5 21.88 6.12 23 7.5 23h9c1.38 0 2.5-1.12 2.5-2.5v-17C19 2.12 17.88 1 16.5 1zm-4.5 21c-.83 0-1.5-.67-1.5-1.5S11.17 19 12 19s1.5.67 1.5 1.5S12.83 22 12 22zm5-4H7V4h10v14z"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>iPhone</h3>
+                            <span>iOS App (.ipa / TestFlight)</span>
+                        </div>
+                    </div>
+                    <div class="qr-box" data-platform="iphone">
+                        <div class="qr-svg-container" id="qr-iphone"></div>
+                    </div>
+                    <span class="qr-hint">Apunta con la cámara de tu iPhone</span>
+                    <a href="#descargar" class="btn-download-os" data-os="iPhone">
+                        Descargar para iPhone
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notificación Toast para interacción de descarga -->
+    <div id="downloadToast" class="toast-notification" role="status" aria-live="polite">
+        <span class="toast-icon">✨</span>
+        <span id="toastMessage">Iniciando descarga de Cita Clara...</span>
+    </div>
+
+    <!-- FOOTER CORPORATIVO -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="brand-logo">
+                        <svg class="logo-svg" viewBox="0 0 120 120" width="38" height="38">
+                            <rect x="20" y="24" width="76" height="72" rx="16" fill="#0EA5E9" />
+                            <rect x="27" y="44" width="62" height="45" rx="10" fill="#FFFFFF" />
+                            <circle cx="85" cy="85" r="18" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="4" />
+                            <path d="M 77 85 L 83 91 L 94 79" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M 102 12 Q 102 22 112 22 Q 102 22 102 32 Q 102 22 92 22 Q 102 22 102 12 Z" fill="#F59E0B" />
+                        </svg>
+                        <span class="brand-name">Cita <span>Clara</span></span>
+                    </div>
+                    <p>
+                        Sistema y aplicación móvil para la automatización, reserva y control integral de salones y jardines de eventos.
+                    </p>
+                </div>
+
+                <div class="footer-links-col">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#que-es">¿Qué es Cita Clara?</a></li>
+                        <li><a href="#para-quien">¿Para quién es?</a></li>
+                        <li><a href="#que-hacer">Roles y Funciones</a></li>
+                        <li><a href="#descargar">Descargas QR</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-credits-col">
+                    <h4>Ingeniería y Respaldo</h4>
+                    <div class="credit-badge simonkys-badge">
+                        <span class="credit-label">Desarrollado por</span>
+                        <strong>SIMONKYS</strong>
+                        <small>Tecnología e Innovación</small>
+                    </div>
+                    <a href="https://lert.com.mx" target="_blank" rel="noopener noreferrer" class="credit-badge lert-badge">
+                        <span class="credit-label">Powered by</span>
+                        <strong>Lert</strong>
+                        <small>lert.com.mx ↗</small>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="currentYear">2026</span> <strong>Cita Clara</strong>. Todos los derechos reservados.</p>
+                <p class="footer-legal-credits">
+                    Desarrollado por <strong>SIMONKYS</strong> &nbsp;|&nbsp; Powered by <a href="https://lert.com.mx" target="_blank" rel="noopener noreferrer"><strong>Lert</strong> (lert.com.mx)</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

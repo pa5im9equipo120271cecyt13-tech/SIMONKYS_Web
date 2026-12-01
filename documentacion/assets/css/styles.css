@@ -1,0 +1,317 @@
+/* ==========================================================================
+   PALETA DE COLORES OFICIAL — SIMONKYS (Azul Noche & Neón Tech)
+   ========================================================================== */
+:root {
+    --simonkys-primary: #0F172A;     /* Azul noche profundo */
+    --simonkys-accent: #0284C7;      /* Azul neón técnico */
+    --simonkys-light: #F8FAFC;       /* Fondo general claro */
+    --simonkys-white: #FFFFFF;       /* Contenedores blancos */
+    --simonkys-border: #E2E8F0;      /* Bordes sutiles */
+    --simonkys-text: #1E293B;        /* Texto principal oscuro */
+    --simonkys-text-muted: #64748B;  /* Texto secundario */
+    --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--simonkys-light);
+    color: var(--simonkys-text);
+    line-height: 1.65;
+}
+
+.container {
+    width: 100%;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* HEADER INSTITUCIONAL */
+.simonkys-header {
+    background: var(--simonkys-primary);
+    color: var(--simonkys-white);
+    padding: 24px 0;
+    border-bottom: 4px solid var(--simonkys-accent);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo-box {
+    background: rgba(255, 255, 255, 0.08);
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.brand-group h1 {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.brand-group span {
+    font-size: 0.85rem;
+    color: #94A3B8;
+}
+
+.header-meta {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.update-badge, .restricted-badge {
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-weight: 600;
+}
+
+.update-badge {
+    background: rgba(2, 132, 199, 0.2);
+    color: #38BDF8;
+}
+
+.restricted-badge {
+    background: rgba(239, 68, 68, 0.15);
+    color: #F87171;
+}
+
+/* DISEÑO DE LAYOUT PRINCIPAL (SIDEBAR + CONTENIDO) */
+.main-doc-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+    padding: 40px 20px;
+}
+
+/* SIDEBAR / TABLA DE CONTENIDOS */
+.sidebar-toc {
+    position: sticky;
+    top: 30px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+}
+
+.toc-box {
+    background: var(--simonkys-white);
+    border: 1px solid var(--simonkys-border);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.toc-box h3 {
+    font-size: 1.1rem;
+    color: var(--simonkys-primary);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--simonkys-border);
+}
+
+.toc-box ul {
+    list-style: none;
+}
+
+.toc-box li {
+    margin-bottom: 10px;
+}
+
+.toc-box a {
+    text-decoration: none;
+    color: var(--simonkys-text-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+    display: block;
+}
+
+.toc-box a:hover {
+    color: var(--simonkys-accent);
+}
+
+/* CUERPO DE DOCUMENTACIÓN */
+.doc-content {
+    background: var(--simonkys-white);
+    border: 1px solid var(--simonkys-border);
+    border-radius: 20px;
+    padding: 48px;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+}
+
+.doc-intro {
+    margin-bottom: 40px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--simonkys-border);
+}
+
+.doc-intro h2 {
+    font-size: 1.8rem;
+    color: var(--simonkys-primary);
+    margin-bottom: 12px;
+}
+
+.doc-content section {
+    margin-bottom: 48px;
+}
+
+.doc-content h2 {
+    font-size: 1.5rem;
+    color: var(--simonkys-primary);
+    margin-bottom: 18px;
+    padding-top: 12px;
+    border-bottom: 1px dashed var(--simonkys-border);
+    padding-bottom: 8px;
+}
+
+.doc-content h3 {
+    font-size: 1.2rem;
+    color: var(--simonkys-accent);
+    margin: 24px 0 12px 0;
+}
+
+.doc-content h4 {
+    font-size: 1.05rem;
+    color: var(--simonkys-primary);
+    margin: 18px 0 8px 0;
+}
+
+.doc-content p, .doc-content ul, .doc-content ol {
+    margin-bottom: 16px;
+    font-size: 0.98rem;
+}
+
+.doc-content ul, .doc-content ol {
+    padding-left: 24px;
+}
+
+.doc-content li {
+    margin-bottom: 8px;
+}
+
+/* ESTILOS DE TABLAS Y BLOQUES */
+.table-responsive {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 12px;
+    border: 1px solid var(--simonkys-border);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    text-align: left;
+}
+
+th, td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--simonkys-border);
+}
+
+th {
+    background: var(--simonkys-primary);
+    color: var(--simonkys-white);
+    font-weight: 600;
+}
+
+tr:hover td {
+    background: rgba(2, 132, 199, 0.02);
+}
+
+blockquote {
+    background: rgba(2, 132, 199, 0.05);
+    border-left: 4px solid var(--simonkys-accent);
+    padding: 18px 24px;
+    border-radius: 0 12px 12px 0;
+    margin: 20px 0;
+    font-style: italic;
+    color: var(--simonkys-primary);
+}
+
+.note-box, .notice-box {
+    background: #F1F5F9;
+    border: 1px solid #CBD5E1;
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin: 16px 0;
+    font-size: 0.92rem;
+}
+
+/* BLOQUE DE ARCHIVOS (TIPO MÁQUINA / MONOSPACE) */
+.file-tree {
+    background: var(--simonkys-primary);
+    color: #38BDF8;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    padding: 24px;
+    border-radius: 14px;
+    overflow-x: auto;
+    line-height: 1.5;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+code {
+    font-family: var(--font-mono);
+    background: rgba(15, 23, 42, 0.06);
+    color: #0369A1;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+}
+
+/* FOOTER */
+.simonkys-footer {
+    background: var(--simonkys-primary);
+    color: #94A3B8;
+    text-align: center;
+    padding: 32px 0;
+    margin-top: 60px;
+    font-size: 0.88rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+}
+
+.simonkys-footer strong {
+    color: var(--simonkys-white);
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+    .main-doc-layout {
+        grid-template-columns: 1fr;
+    }
+    .sidebar-toc {
+        position: static;
+        height: auto;
+        margin-bottom: 24px;
+    }
+    .doc-content {
+        padding: 24px;
+    }
+}

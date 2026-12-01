@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación Técnica y Operativa — SIMONKYS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <!-- HEADER INSTITUCIONAL SIMONKYS -->
+    <header class="simonkys-header">
+        <div class="container header-container">
+            <div class="brand-group">
+                <div class="logo-box">
+                    <svg viewBox="0 0 120 120" width="44" height="44">
+                        <defs>
+                            <linearGradient id="skyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38BDF8" />
+                                <stop offset="100%" stop-color="#0EA5E9" />
+                            </linearGradient>
+                        </defs>
+                        <rect x="20" y="24" width="76" height="72" rx="16" fill="url(#skyGrad)" />
+                        <rect x="27" y="44" width="62" height="45" rx="10" fill="#FFFFFF" />
+                        <circle cx="85" cy="85" r="18" fill="#0EA5E9" stroke="#FFFFFF" stroke-width="4" />
+                        <path d="M 77 85 L 83 91 L 94 79" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+                <div>
+                    <h1>SIMONKYS Tech</h1>
+                    <span>Documentación Técnica y Operativa</span>
+                </div>
+            </div>
+            <div class="header-meta">
+                <span class="update-badge">Actualización: 30/11/2026</span>
+                <span class="restricted-badge">🔒 Acceso Restringido (Equipo SIMONKYS)</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="container main-doc-layout">
+        
+        <!-- SIDEBAR DE CONTENIDOS (ÍNDICE) -->
+        <aside class="sidebar-toc">
+            <div class="toc-box">
+                <h3>Contenidos</h3>
+                <nav>
+                    <ul>
+                        <li><a href="#arquitectura-general">1. Arquitectura general</a></li>
+                        <li><a href="#repositorios-y-despliegues">2. Repositorios y Despliegues</a></li>
+                        <li><a href="#metodologias-de-trabajo">3. Metodologías de Trabajo</a></li>
+                        <li><a href="#semantica-y-consistencia">4. Semántica y consistencia</a></li>
+                        <li><a href="#proyecto-agenda-de-citas">5. Proyecto: Agenda de citas</a></li>
+                        <li><a href="#documentacion-tecnica">6. Documentación Técnica</a></li>
+                        <li><a href="#referencia-de-archivos">7. Referencia de Archivos</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <!-- CUERPO DE LA DOCUMENTACIÓN -->
+        <article class="doc-content">
+            
+            <div class="doc-intro">
+                <h2>Guía Operativa Interna</h2>
+                <p>
+                    Guía operativa interna y referencia de los sistemas que se han de construir (sistema de agnación de citas para salones de eventos y publicidad web sobre SIMONKYS) y camino de desarrollo planeado a futuro. Pensada para consultarse en el día a día y como inducción de nuevos colaboradores.
+                </p>
+            </div>
+
+            <!-- SECCIÓN 1 -->
+            <section id="arquitectura-general">
+                <h2>1. Arquitectura General</h2>
+                <p>Operamos bajo una arquitectura <em>stack serverless</em> -sin servidores propios- por decisión de costos y simplicidad.</p>
+                <ul>
+                    <li><strong>Cloudflare Pages</strong> — hospeda los sitios (HTML/CSS/JS), con auto-deploy desde GitHub: cada push a la rama principal despliega automáticamente.</li>
+                    <li><strong>GitHub Releasses</strong> — publica las versiones oficiales de nuestras aplicaciones moviles desde GitHub: cada Releasses sube una versión de nuestras apps.</li>
+                    <li><strong>Cloudflare Workers</strong> — lógica de backend: funcionamiento profesional del sistema. Un solo Worker ("SIMONKYS_Back") atiende varias rutas y aplicaciones.</li>
+                    <li><strong>Cloudflare D1</strong> — futura base de datos (SQLite serverless) en linea.</li>
+                    <li><strong>Gmail</strong> — bandeja unificada de recepción, y también canal de envío manual con alias.</li>
+                    <li><strong>Cloudflare Access (Zero Trust)</strong> — protege la documentación interna publicada en la web.</li>
+                </ul>
+            </section>
+
+            <!-- SECCIÓN 2 -->
+            <section id="repositorios-y-despliegues">
+                <h2>2. Repositorios y Despliegues</h2>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Repositorio</th>
+                                <th>Contenido</th>
+                                <th>Despliegue</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>SIMONKYS_Web</code></td>
+                                <td>Sitio Principal de SIMONKYS, esta documentación y documentos internos.</td>
+                                <td>Auto-deploy vía GitHub o VS (Visual Studio)</td>
+                            </tr>
+                            <tr>
+                                <td><code>SIMONKYS_Doc</code></td>
+                                <td>Esta documentación. Futuramente eliminada.</td>
+                                <td>Auto-deploy vía GitHub</td>
+                            </tr>
+                            <tr>
+                                <td><code>SIMONKYS_Back</code></td>
+                                <td>Lógica funcional detrás del sistema y conexión en linea.</td>
+                                <td><code>npx wrangler deploy</code> desde el worker</td>
+                            </tr>
+                            <tr>
+                                <td><code>PA5IM9-20271-Equipo1-Cecyt13</code></td>
+                                <td>Solución VS del sistema desarrollado para la entrega escolar.</td>
+                                <td>Publicación en GitHub</td>
+                            </tr>
+                            <tr>
+                                <td><code>CitaClara</code></td>
+                                <td>Solución VS del sistema desarrollado para el cliente.</td>
+                                <td>Publicación en GitHub</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="note-box">
+                    El sitio estático se actualización automáticamente con <code>git push</code>. El Worker requiere correr el comando <code>wrangle deploy</code> manualmente tras cada actualización de código. Las aplicaciones requieren publicar la siguiente actualización desde GitHub, al finalizarla.
+                </p>
+
+                <h3 id="git-github">2.1 Git & GitHub.</h3>
+            </section>
+
+            <!-- SECCIÓN 3 -->
+            <section id="metodologias-de-trabajo">
+                <h2>3. Metodologías de Trabajo</h2>
+                <p>Se integraran múltiples metodologías agiles no solo para eficientizar el tiempo de desarrollo, si no para dar dinamismo y variedad a las operaciones del equipo.</p>
+                <blockquote>
+                    El objetivo es trabajar de manera conjunta entre todos los integrantes del equipo, interactuar constantemente y fortalecer la relación entre los miembros del desarrollo. Se privilegia el compañerismo antes que cualquier entrega o desarrollo de actividades.<br><br>
+                    Se busaca constantemente rolar los equipos de desarrollo y explotar los gustos y las habilidades individuales de cada uno de los integrantes.
+                </blockquote>
+                <p>
+                    Para la entrega de actividades se destina únicamente los tiempos correspondientes a las horas de practica de las unidades de aprendizaje de carrera. Sumando las horas se dispone de un total de 14hrs por integrante, considerando una utilidad del 80% de dichas horas y con una productividad de 4-5 personas los sprints se detallan con un total de 44-55hrs de desarrollo. Ante la disposición de los docentes por sus horas de deja como carga mínima un sprint de 6hrs por persona a un total de 24hrs de operabilidad.
+                </p>
+
+                <h3>SCRUM</h3>
+                <ul>
+                    <li>Al inicio de cada sprint (cada semana) se destinara una hora exacta para dialogar y dejar claras las operaciones y los avances de dicho sprint. Debe quedar en el acuerdo de todos los integrantes y con objetivos realistas, esto significando que no se permitirá entregar menos de lo establecido.</li>
+                    <li>Durante cada día de operación se destinaran los primeros 10 minutos para que cada integrante externe los avances del día anterior, su carga de trabajo del día en curso y lo que planea para el día siguiente.</li>
+                    <li>A mediados o finales del sprint si el equipo lo cree necesario se puede llevar a cabo una reunión de no mas de una hora para revisar avances, reevaluar objetivos, plantear nuevas ideas, etc.</li>
+                </ul>
+
+                <h3>XP | Extreme Programming</h3>
+                <ul>
+                    <li>Se buscara mayormente llevar a cabo la <em>programación en parejas</em>, mediante dinámicas que faciliten la colaboración y estar en sintonia (trabajar en una sola maquina, trabajar en el mismo working directory, el juego de la muerte, etc).</li>
+                    <li>Se realizaran pruebas constantes de las funcionabilidades terminadas por otros integrantes del equipo. En caso de fallos o discrepancias con el objetivo de la entrega, se notificaran para ser corregidos por el mismo departamento.</li>
+                    <li>Constantemente se integrara el código para minimizar conflictos y desarrollar un sistema uniforme.</li>
+                    <li>Se deberá mantener un estándar de código simple y fácil de entender.</li>
+                    <li>Constantemente se mejorara el código.</li>
+                </ul>
+
+                <h3>KANBAN</h3>
+                <p>
+                    Se utilizara un tablero KANBAN para facilitar la integración de nuevas ideas y visualizar el estado del flujo de trabajo y progreso de cada tarea. Estará formado por las columnas de "Para planificar", "En espera", "Haciendo", "En pruebas" y "Terminadas".<br>
+                    Cada tarea se representara por una tarjetita que se podrá ir moviendo entre las columnas del tablero y deberá contener el titulo de la tarea y el objetivo o descripción.
+                </p>
+                <p>Dicho tablero se encuentra en el siguiente enlace de Canva: <a href="https://canva.link/pvmo0vfyjakfimm" target="_blank">Tablero KANBAN</a></p>
+
+                <h3>Ágil</h3>
+                <ul>
+                    <li>Trabajar sobre pequeñas cargas de trabajo para recibir retroalimentación de los sistemas.</li>
+                    <li>Constantemente se discutirán las planificaciones del sistema, dándole una flexibilidad y adaptación a lo largo del desarrollo.</li>
+                </ul>
+            </section>
+
+            <!-- SECCIÓN 4 -->
+            <section id="semantica-y-consistencia">
+                <h2>4. Semántica y consistencia de documentación</h2>
+                <p>Nombre del proyecto en VS : <code>PA5IM9-20271-Equipo1</code></p>
+                <p>Nombres de clases, imágenes, carpetas, proyectos, métodos y variables, commits, subtemas de documentación.</p>
+                <ul>
+                    <li>Letra cursiva representa una referencia bibliográfica. <em>Ejemplo: Empresa Microsoft, Producto Gemini 3.1</em></li>
+                    <li>Letra de maquina representa código. <code>Ejemplo : int, using</code></li>
+                    <li>Letra de maquina en cursiva representa una referencia al código desarrollado : <em><code>Ejemplo: Clase ManejadorSQL</code></em></li>
+                </ul>
+
+                <h3>4.1 Commits de Git</h3>
+                <p>Los mensajes de cada commit en los repositorios buscaran apegarse de la mejor manera a los utilizados en la industria. Se deben componer de 3 partes elementales:</p>
+                <ol>
+                    <li>El tipo de commit al inicio de mensaje.</li>
+                    <li>El titulo del commit inmediatamente después del tipo, de no mas de 40 caracteres.</li>
+                    <li>Los cambios enlistados después de dar doble salto de lineal.</li>
+                </ol>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Uso</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>feat:</code></td>
+                                <td>Al agregar una nueva funcionalidad.</td>
+                            </tr>
+                            <tr>
+                                <td><code>fix:</code></td>
+                                <td>Al corregir errores</td>
+                            </tr>
+                            <tr>
+                                <td><code>chore:</code></td>
+                                <td>Mantenimiento. Cosas que no modifiquen el código.</td>
+                            </tr>
+                            <tr>
+                                <td><code>docs:</code></td>
+                                <td>Solo cambio en documentación.</td>
+                            </tr>
+                            <tr>
+                                <td><code>style:</code></td>
+                                <td>No afectas la lógica del código.</td>
+                            </tr>
+                            <tr>
+                                <td><code>refactor:</code></td>
+                                <td>Al reescribir código.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- SECCIÓN 5 -->
+            <section id="proyecto-agenda-de-citas">
+                <h2>5. Proyecto: Agenda de Citas (<em>Cita Clara</em>)</h2>
+                <p>
+                    Sistema móvil multiplataforma desarrollado en <strong>.NET MAUI</strong> bajo arquitectura <strong>MVVM</strong> (<em>Model-View-ViewModel</em>) utilizando <em>CommunityToolkit.Mvvm</em>, diseñado para la gestión integral de reservaciones de salones de eventos, servicios adicionales y control operativo por niveles de acceso (<code>Cliente</code>, <code>Recepcionista</code> y <code>Administrador</code>).
+                </p>
+
+                <h3>5.00. Inicio de operaciones y almacenamiento de información</h3>
+                <p>Con el objetivo de iniciar de la manera más eficiente la jornada de trabajo y mantener limpio el repositorio del proyecto, se detalla el proceso operativo estándar:</p>
+                
+                <h4>Pasos a seguir:</h4>
+                <ol>
+                    <li>Abrir el navegador e iniciar sesión en Google/Gmail y GitHub.</li>
+                    <li>Abrir <em>Visual Studio 2022</em> (o superior) y, en caso de requerir inspección local, <em>DB Browser for SQLite</em> o <em>SQL Server Management Studio</em>.</li>
+                    <li>Clonar el repositorio <code>PA5IM9-20271-Equipo1-Cecyt13</code> y verificar que los paquetes NuGet (<code>CommunityToolkit.Mvvm</code>, <code>Microsoft.Data.Sqlite</code>, <code>Microsoft.Data.SqlClient</code>, <code>MailKit</code>) estén restaurados.</li>
+                    <li>Ejecutar la aplicación en el emulador o entorno de escritorio para que el módulo <em><code>GestorArchivosSQLite</code></em> inicialice automáticamente el esquema local y los registros semilla.</li>
+                    <li>Abrir el directorio de documentación en <em>Visual Studio Code</em> para actualizar los archivos <code>.md</code> tras cada lote de desarrollo.</li>
+                </ol>
+
+                <h4>Almacenamiento de recursos multimedia:</h4>
+                <ul>
+                    <li><strong>QUEDA ESTRICTAMENTE PROHIBIDO</strong> subir fotografías pesadas de salones o servicios al repositorio de código fuente (exceptuando el logotipo oficial <code>logo_citaclara.png</code> y recursos de interfaz en <code>Resources/Images/</code>).</li>
+                    <li>Las fotografías de los catálogos se alojan externamente (Google Drive / Cloudflare R2 en formato optimizado <code>.webp</code>) y se consumen en tiempo de ejecución mediante enlaces HTTPS almacenados en las tablas <em><code>ImagenesSalones</code></em> e <em><code>ImagenesServicios</code></em>.</li>
+                </ul>
+
+                <h3>5.01. Base de Datos y Persistencia Híbrida</h3>
+                <p>El sistema implementa una capa de acceso a datos desacoplada capaz de operar indistintamente sobre <strong>SQLite</strong> (modo local/offline en el dispositivo mediante <code>Microsoft.Data.Sqlite</code>) o <strong>SQL Server</strong> (modo centralizado mediante <code>Microsoft.Data.SqlClient</code>), gobernada por la bandera booleana <code>EsSQLite</code> en el módulo global <em><code>Sistema</code></em>.</p>
+
+                <h4>5.01.1. Diseño de la Base de Datos Principal</h4>
+                <p>El modelo relacional se estructura en modo estricto (<code>STRICT</code> en SQLite) con integridad referencial activa (<code>PRAGMA foreign_keys = ON</code>) y se divide en cuatro dominios funcionales:</p>
+                <ol>
+                    <li><strong>Seguridad y Perfiles de Usuario:</strong>
+                        <ul>
+                            <li><em><code>Roles</code></em>: Catálogo de niveles de acceso (<code>1 = Cliente</code>, <code>2 = Recepcionista</code>, <code>3 = Administrador</code>).</li>
+                            <li><em><code>EstadosCuentas</code></em>: Control de vigencia de acceso (<code>1 = Activa</code>, <code>2 = Suspendida</code>).</li>
+                            <li><em><code>Usuarios</code></em>: Credenciales (<code>Correo</code>, <code>Contrasenia</code> hasheada con PBKDF2), <code>IdRol</code> e <code>IdEstadoCuenta</code>.</li>
+                            <li><em><code>Contactos</code></em>: Información personal (<code>Nombres</code>, <code>ApPaterno</code>, <code>ApMaterno</code>, <code>Telefono</code>, <code>Correo</code>). Admite registros vinculados a un <code>IdUsuario</code> (clientes con cuenta) y registros externos con <code>IdUsuario = NULL</code> (clientes registrados en mostrador por un recepcionista o tercero).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Catálogos Comerciales y Multimedia:</strong>
+                        <ul>
+                            <li><em><code>Salones</code></em>: Recintos disponibles con capacidades (<code>CapacidadMaxPersonas</code>, <code>CapacidadMaxMesas</code>), costo base (<code>Precio</code>), dimensiones (<code>MetrosCuadrados</code>), dirección completa (<code>Calle</code>, <code>NoExterior</code>, <code>Localidad</code>, <code>CP</code>, <code>Ciudad</code>), geolocalización (<code>EnlaceMaps</code>), identificador de croquis (<code>RutaMapa</code>) y bandera de disponibilidad (<code>Activo</code>).</li>
+                            <li><em><code>Servicios</code></em>: Complementos contratables (<code>Servicio</code>, <code>Descripcion</code>, <code>Precio</code>, modalidad de cobro booleana <code>EsPorPersona</code> y <code>Activo</code>).</li>
+                            <li><em><code>TiposEvento</code></em>: Categorías de celebración (<code>Boda</code>, <code>XV Años</code>, <code>Graduación</code>, etc.) con tarifa base almacenada en centavos (<code>INTEGER</code>) para precisión exacta.</li>
+                            <li><em><code>ImagenesSalones</code></em> e <em><code>ImagenesServicios</code></em>: Tablas satélite con las URLs multimedia asociadas a cada recinto o servicio.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Operación de Reservaciones:</strong>
+                        <ul>
+                            <li><em><code>EstadosReservas</code></em>: Máquina de estados de la cita (<code>1 = Solicitada</code>, <code>2 = Aceptada</code>, <code>3 = Reservada / Pagada</code>, <code>4 = Rechazada</code>, <code>5 = Cancelada</code>, <code>6 = Celebrada</code>).</li>
+                            <li><em><code>Reservas</code></em>: Registro maestro de la cita que congela los precios históricos al momento de contratar (<code>PrecioAplicado_Sal</code>, <code>PrecioAplicado_TEv</code>, <code>PrecioFinal</code>), fecha de solicitud (<code>FechaReserva</code>), fecha y hora del evento (<code>FechaEvento</code>, <code>HoraInicio</code>), desglose de asistentes (<code>NumAdultos</code>, <code>NumNinios</code>) y tiempo adicional post-evento (<code>DuracionExtra</code>).</li>
+                            <li><em><code>ServiciosReservas</code></em>: Tabla pivote (<code>IdReserva</code>, <code>IdServicio</code>) con el costo aplicado (<code>PrecioAplicado_Ser</code>).</li>
+                        </ul>
+                    </li>
+                    <li><strong>Flujo de Modificaciones (Solicitudes de Cambio):</strong>
+                        <ul>
+                            <li><em><code>SolicitudesCambioReservas</code></em> y <em><code>ServiciosReservas_Sol</code></em>: Tablas temporales donde se almacenan las propuestas de modificación enviadas por el cliente sobre una cita previamente <strong>Aceptada</strong>, manteniendo intacta la reserva original hasta que el personal de recepción apruebe o rechace los cambios.</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h4>5.01.2. Conexión y Manejador Genérico (<code>ManejadorSQL</code>)</h4>
+                <p>El acceso a la base de datos se expone globalmente a través de la propiedad estática <em><code>Sistema.ControladorSQL</code></em>, tipada contra la interfaz <em><code>IManejadorSQL</code></em> e implementada por la clase genérica <em><code>ManejadorSQL<TConexion, TComando, TParametro, TLector, TTransaccion></code></em>.</p>
+                <ul>
+                    <li><strong>Centralización de Consultas (<em><code>ConsultasBase</code></em>):</strong> Todas las sentencias SQL residen en un <code>Dictionary<TiposConsultas, string></code> indexado por un <code>enum</code>. Cuando la sintaxis difiere entre motores (por ejemplo, <code>EXISTS(...)</code> en SQLite frente a <code>IIF(EXISTS(...), 1, 0)</code> en SQL Server, o <code>LIMIT 1</code> frente a <code>TOP 1</code>), el diccionario resuelve la variante correcta en tiempo de inicialización.</li>
+                    <li><strong>Prevención de Inyección SQL:</strong> Todas las operaciones utilizan parámetros tipados (<code>CrearParametro</code>) y bloques <code>using</code> para garantizar la liberación inmediata de conexiones y cursores.</li>
+                </ul>
+
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo de Transacción</th>
+                                <th>Método Base en ManejadorSQL</th>
+                                <th>Operación SQL</th>
+                                <th>Tipo Retornado</th>
+                                <th>Comportamiento</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Modificación / Registro</strong></td>
+                                <td><code>ModificarBD</code></td>
+                                <td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td>
+                                <td><code>bool</code></td>
+                                <td>Ejecuta dentro de una transacción explícita (<code>Commit</code> / <code>Rollback</code>). Retorna <code>true</code> si afectó al menos una fila.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Validación</strong></td>
+                                <td><code>ValidarBD</code></td>
+                                <td><code>SELECT EXISTS / IIF</code></td>
+                                <td><code>bool</code></td>
+                                <td>Verifica existencia de correos, teléfonos, disponibilidad de fechas o solicitudes previas.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Consulta Escalar / Lista</strong></td>
+                                <td><code>ConsultarRegistrosBD</code></td>
+                                <td><code>SELECT</code></td>
+                                <td><code>List<T></code></td>
+                                <td>Mapea cada fila del <code>DbDataReader</code> hacia una entidad plana de <em><code>Entidades/</code></em> mediante delegados <code>Func<TLector, T></code>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>5.02. Arquitectura de Navegación y Seguridad (<code>Hojeador</code>, <code>Seguridad</code> y <code>Cartero</code>)</h3>
+                
+                <h4>5.02.1. Seguridad Criptográfica y Verificación OTP</h4>
+                <ul>
+                    <li><strong>Cifrado de Contraseñas (<em><code>Seguridad</code></em>):</strong> Las contraseñas nunca se almacenan en texto plano. Se procesan mediante <code>Rfc2898DeriveBytes</code> (<strong>PBKDF2</strong> con <code>SHA-256</code>, <code>100,000</code> iteraciones y salt aleatorio de 16 bytes), almacenando el resultado en formato <code>SaltBase64:HashBase64</code>.</li>
+                    <li><strong>Verificación de Correo (<em><code>Cartero</code></em> + <em><code>VerificacionCorreoPage</code></em>):</strong> Tanto en el registro de nuevos usuarios como en el alta de contactos externos con correo electrónico, el sistema genera un código numérico aleatorio de 6 dígitos (<code>OTP</code>) con vigencia de 15 minutos, lo envía vía SMTP utilizando <em>MailKit</em> y bloquea el avance mediante una vista modal minimalista con temporizador escalonado (15 segundos para el primer reenvío y 5 minutos para reenvíos posteriores).</li>
+                </ul>
+
+                <h4>5.02.2. Enrutamiento Desacoplado (<em><code>Hojeador</code></em> y <em><code>AppShell</code></em>)</h4>
+                <p>Los <em>ViewModels</em> nunca instancian vistas directamente; toda navegación pasa por la clase estática <em><code>Hojeador</code></em>:</p>
+                <ul>
+                    <li><strong>Pre-Sesión (<code>NavigationPage</code>):</strong> Gestiona <em><code>InicioSecion</code></em>, <em><code>registro_de_usuario</code></em> y el modal bloqueante <em><code>Contacto</code></em> mediante <code>TaskCompletionSource<int></code>.</li>
+                    <li><strong>Sesión Activa (<code>AppShell</code>):</strong> Al autenticar al usuario, <em><code>Hojeador.AbrirHome()</code></em> establece <em><code>AppShell</code></em> como página raíz. El menú lateral (<code>Flyout</code>) adapta dinámicamente sus secciones según <em><code>UsuarioActivo.IdRol</code></em>:
+                        <ul>
+                            <li><strong>🏠 Home (Todos los roles):</strong> Contiene 4 pestañas inferiores (<code>Mis reservas</code>, <code>Reservar</code>, <code>Salones</code>, <code>Servicios</code>).</li>
+                            <li><strong>⚙️ Mi Cuenta (Todos los roles):</strong> Gestión de perfil personal, cambio de contraseña, solicitud escalonada de ascenso de rol (<code>Cliente → Recepcionista → Administrador</code>) y enlaces legales/corporativos.</li>
+                            <li><strong>🛎️ Gestión (Visible solo si <code>IdRol >= 2</code>):</strong> Habilita la pestaña <code>Reservas</code> para Recepcionistas/Admins, y desbloquea las pestañas <code>Catálogos</code> y <code>Permisos</code> exclusivamente cuando <code>IdRol == 3</code>.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>5.03. Catálogos Públicos para el Cliente (<em>Home</em>)</h3>
+                
+                <h4>5.03.1. Catálogo de Salones (<em><code>CatalogoSalonesPage</code></em> / <em><code>CatalogoSalonesViewModel</code></em>)</h4>
+                <p>Interfaz dividida en proporción <strong>42% superior / 58% inferior</strong> para evitar conflictos entre gestos táctiles horizontales y verticales:</p>
+                <ul>
+                    <li><strong>Sección Superior (Portada Interactiva):</strong> Implementa un <code>CarouselView</code> acompañado de un <code>IndicatorView</code> compacto y botones laterales (<code>‹</code> / <code>›</code>) para recorrer las fotografías del recinto actual, superpuesto con un degradado oscuro que garantiza la legibilidad de la localidad, ciudad y nombre del salón.</li>
+                    <li><strong>Caché de Imágenes por Lotes:</strong> El <em>ViewModel</em> descarga la lista de salones activos al iniciar, pero consulta <em><code>ObtenerImagenesSalonBD(idSalon)</code></em> bajo demanda conforme el usuario navega con la barra inferior (<code>← Anterior</code> / <code>Siguiente →</code>), almacenando los enlaces en un diccionario en memoria (<code>_cacheImagenesPorSalon</code>) para evitar consultas repetidas a la base de datos.</li>
+                    <li><strong>Sección Inferior (Ficha Técnica):</strong> Contenedor con bordes superiores redondeados y desplazamiento vertical independiente (<code>ScrollView</code>) que presenta tres tarjetas métricas (<code>Máx. invitados</code>, <code>Máx. mesas</code>, <code>Superficie m²</code>), la descripción del espacio, la dirección concatenada con enlace directo a Google Maps (<code>EnlaceMaps</code>) y el botón de acceso al croquis interactivo.</li>
+                </ul>
+
+                <h4>5.03.2. Catálogo de Servicios (<em><code>CatalogoServiciosPage</code></em> / <em><code>CatalogoServiciosViewModel</code></em>)</h4>
+                <p>Listado vertical optimizado mediante virtualización nativa (<code>CollectionView</code>) y carga progresiva (<code>RemainingItemsThreshold="2"</code>):</p>
+                <ul>
+                    <li>Carga los servicios activos en lotes de 6 registros conforme el usuario desliza hacia abajo.</li>
+                    <li>Cada fila renderiza el control personalizado <em><code>TarjetaServicioView</code></em>, mostrando a la izquierda la fotografía principal del servicio y a la derecha su nombre, descripción, etiqueta de precio y un distintivo condicional (<code>✦ POR PERSONA</code>) cuando <code>EsPorPersona == true</code>.</li>
+                </ul>
+
+                <h3>5.04. Flujo de Reservación y Mapas Interactivos</h3>
+                
+                <h4>5.04.1. Selección de Mesas en Mapa Interactivo (<em><code>MapaSalonGenericoPage</code></em> y Mapas Específicos)</h4>
+                <p>Desde el catálogo de salones, el usuario puede abrir el plano interactivo del recinto:</p>
+                <ul>
+                    <li>El sistema lee el campo <code>RutaMapa</code> del salón; si posee un croquis personalizado (como <em><code>MapaPolanco</code></em>, <em><code>MapaSanAngel</code></em> o <em><code>MapaCoyoacan</code></em>) navega hacia él, y si es un salón nuevo sin mapa propio carga automáticamente <em><code>MapaSalonGenericoPage</code></em>.</li>
+                    <li>El plano genérico genera dinámicamente tantas mesas circulares (<em><code>MesaView</code></em>) como indique <code>CapacidadMaxMesas</code>, permite elegir entre <strong>8, 9 o 10 personas por mesa</strong>, valida en vivo que no se supere <code>CapacidadMaxPersonas</code> y transfiere la selección (<em><code>DatosMapaReserva</code></em>) hacia la pestaña de reservación.</li>
+                </ul>
+
+                <h4>5.04.2. Formulario de Nueva Reservación (<em><code>ReservaFormPage</code></em> / <em><code>ReservaFormVM</code></em>)</h4>
+                <p>Permite agendar eventos tanto a nombre propio como para terceros:</p>
+                <ul>
+                    <li><strong>Titularidad Responsiva (<code>FlexLayout</code>):</strong> Incluye la casilla <code>"A mi nombre"</code>. Si se desmarca, habilita el campo de búsqueda por teléfono o correo de un cliente existente y el botón <code>+</code> para dar de alta un contacto nuevo (sin cuenta de usuario y con verificación OTP de correo). Una vez registrado el contacto externo, los controles se bloquean para evitar duplicidades.</li>
+                    <li><strong>Integración con Mapa:</strong> Si el usuario proviene del croquis interactivo, el selector de salón se bloquea (<code>🔒</code>) en el recinto elegido y la suma total de invitados queda fijada al cupo de las mesas seleccionadas, permitiendo únicamente distribuir dicho total entre adultos y niños.</li>
+                    <li><strong>Cálculo Reactivo en Vivo:</strong> Cada cambio en salón, tipo de evento, número de asistentes o servicios adicionales (<em><code>SeleccionServiciosPage</code></em>) recalcula automáticamente <code>PrecioFinal</code>. Al confirmar, valida disponibilidad de fecha, inserta el registro en <em><code>Reservas</code></em> y guarda los complementos elegidos en <em><code>ServiciosReservas</code></em>.</li>
+                </ul>
+
+                <h3>5.05. Consulta y Modificación de Reservaciones del Cliente</h3>
+                
+                <h4>5.05.1. Calendario de Disponibilidad y Listado Personal (<em><code>CatalogoReservasPage</code></em>)</h4>
+                <p>Pantalla dividida en dos secciones:</p>
+                <ul>
+                    <li><strong>Calendario Mensual Personalizado (Mitad Superior):</strong> Construido desde cero respetando la identidad visual del logotipo de <em>Cita Clara</em>. Calcula la alineación exacta de los días del mes (<code>Domingo</code> a <code>Sábado</code>), permite navegar entre meses y filtrar por salón mediante un <code>Picker</code>, resaltando en color azul primario las fechas que ya cuentan con una reservación activa o confirmada.</li>
+                    <li><strong>Historial del Usuario (Mitad Inferior):</strong> Muestra las tarjetas (<em><code>TarjetaReservaView</code></em>) de las reservaciones vinculadas al <code>IdContacto</code> del usuario activo con su estado, salón, tipo de evento, fecha y total de asistentes sumados.</li>
+                </ul>
+
+                <h4>5.05.2. Detalle y Solicitud de Cambio (<em><code>DetalleReservaModalPage</code></em> y <em><code>SolicitarCambioReservaPage</code></em>)</h4>
+                <ul>
+                    <li>Al tocar una tarjeta de reserva se despliega su ficha completa (incluyendo horas extras únicamente si el estado es <code>Celebrada</code>) y el botón para consultar sus servicios contratados (<em><code>ServiciosReservaPage</code></em>).</li>
+                    <li>El botón superior <strong><code>✎ Solicitar cambio</code></strong> permanece deshabilitado por seguridad y <strong>únicamente se activa cuando la cita se encuentra en estado <code>Aceptada</code> (<code>IdEstadoReserva = 2</code>)</strong>.</li>
+                    <li>Al solicitar una modificación, el formulario mantiene fijos al contratante y al salón original, precarga los datos actuales de la cita, permite ajustar fecha, hora, tipo de evento, asistentes o servicios y guarda la propuesta en <em><code>SolicitudesCambioReservas</code></em> y <em><code>ServiciosReservas_Sol</code></em> para su revisión en un plazo máximo de 3 días.</li>
+                </ul>
+
+                <h3>5.06. Módulo de Recepción (<em>Staff</em>)</h3>
+                <p>Accesible desde el menú lateral <strong><code>🛎️ Gestión → Reservas</code></strong> para usuarios con rol de <strong>Recepcionista</strong> o <strong>Administrador</strong>:</p>
+                <ul>
+                    <li><strong>Buscador Multifiltro (<em><code>GestionReservasPage</code></em>):</strong> Consulta la base de datos mediante parámetros opcionales (<code>@Param IS NULL OR ...</code>) combinando intervalo de fechas, salón, estado de la cita, búsqueda libre por nombre/teléfono/correo del cliente y filtro exclusivo para citas con solicitud de cambio pendiente (<code>⚠ CAMBIO SOLICITADO</code>).</li>
+                    <li><strong>Atención y Resolución (<em><code>AtencionReservaPage</code></em>):</strong> Muestra los datos de contacto del contratante con botón de marcación telefónica directa, permite actualizar el estado operativo de la cita (<code>Aceptada</code>, <code>Reservada / Pagada</code>, <code>Rechazada</code>, <code>Cancelada</code>, <code>Celebrada</code>) y, cuando existe una solicitud de modificación, presenta la comparativa de datos y servicios con botones para <strong>Aprobar</strong> (actualizando la tabla <em><code>Reservas</code></em>, reemplazando sus servicios y limpiando las tablas temporales) o <strong>Rechazar</strong> (descartando la solicitud sin alterar la cita original).</li>
+                </ul>
+
+                <h3>5.07. Módulo de Administración del Sistema</h3>
+                <p>Exclusivo para usuarios con rol de <strong>Administrador (<code>IdRol = 3</code>)</strong> desde las pestañas <strong><code>Catálogos</code></strong> y <strong><code>Permisos</code></strong>:</p>
+
+                <h4>5.07.1. Gestión de Datos y Catálogos (<em><code>PanelAdminPage</code></em>)</h4>
+                <ul>
+                    <li><strong>Tablero Informativo:</strong> Muestra el conteo total de salones, servicios y tipos de evento registrados en el sistema y redirige a sus respectivos administradores.</li>
+                    <li><strong>CRUD Unificado de Salones y Servicios (<em><code>AdminSalonFormPage</code></em> y <em><code>AdminServicioFormPage</code></em>):</strong> Cada catálogo cuenta con buscador en tiempo real y un formulario híbrido que funciona tanto para <strong>crear registros nuevos</strong> (<code>INSERT</code>) como para <strong>editar existentes</strong> (<code>UPDATE</code> con ID bloqueado, interruptor <code>Activo/Inactivo</code> y administración dinámica de enlaces de imágenes).</li>
+                    <li><strong>Gestión Rápida de Tipos de Evento (<em><code>AdminTiposEventoPage</code></em>):</strong> Permite dar de alta nuevas categorías en la parte superior y editar nombre, tarifa o vigencia desplegando directamente cada tarjeta del listado.</li>
+                </ul>
+
+                <h4>5.07.2. Administración de Usuarios y Permisos (<em><code>AdminUsuariosPage</code></em>)</h4>
+                <ul>
+                    <li>Lista por defecto al equipo operativo (<em>Administradores</em> y <em>Recepcionistas</em>) e integra un buscador global con filtro por rol para localizar cualquier cuenta del sistema.</li>
+                    <li>Al tocar la tarjeta de un usuario se despliegan controles directos para <strong>ascender o descender su nivel de acceso</strong> entre <code>Cliente (1)</code>, <code>Recepcionista (2)</code> y <code>Administrador (3)</code> —con bloqueo de seguridad para evitar que el administrador en sesión altere su propia cuenta—, <strong>suspender o reactivar</strong> el acceso (<code>IdEstadoCuenta</code>) y acceder a la bandeja de revisión de solicitudes de permisos (<em><code>AdminSolicitudesPermisosPage</code></em>).</li>
+                </ul>
+            </section>
+
+            <!-- SECCIÓN 6 -->
+            <section id="documentacion-tecnica">
+                <h2>6. Documentación Técnica (este sistema)</h2>
+                <p>Esta documentación existe en tres formatos, que se actualizan juntos cada vez que cambia algo relevante en los sistemas descritos aquí.</p>
+                <div class="notice-box">
+                    <strong>Proceso:</strong> cada cambio a los sistemas de SIMONKYS se documenta en los tres formatos como parte del mismo lote de trabajo que lo despliega — no como un paso aparte después.
+                </div>
+                <ul>
+                    <li><strong>Word y Markdown</strong> — para consulta y respaldo fuera de línea.</li>
+                    <li><strong>Esta página web</strong> — dentro del repo <code>SIMONKYS_Web</code>, futuramente protegida con <strong>Cloudflare Access</strong> (Zero Trust): solo los correos autorizados pueden entrar o mediante un código de un solo uso enviado a su correo — no requiere contraseña.</li>
+                </ul>
+                <p>La política de acceso se administra desde el panel de Cloudflare Zero Trust → Access → Aplicaciones. Para dar acceso a alguien nuevo del equipo, se agrega su correo a esa política.</p>
+
+                <h3>Mecanismo implementación web</h3>
+                <p>Considerando la justificada inexperiencia con el desarrollo de paginas web estáticas entra en implementación una dinámica que permita a todos los miembros del equipo documentar de manera efectiva su trabajo y respetar sus aportaciones:</p>
+                <ol>
+                    <li>El desarrollador o equipo de desarrollo deberá crear una rama en el repositorio <code>SIMONKYS_Doc</code></li>
+                    <li>Dentro de esta rama deberá documentar sus avances.</li>
+                    <li>Al terminar de documentar deberá publicar un <em>pull request</em> para notificar que termino.</li>
+                    <li>Después de ser notificado de que su documentación ya se integro en la web por el desarrollador pertinente deberá fusionar su rama con la rama principal.</li>
+                </ol>
+            </section>
+
+            <!-- SECCIÓN 7 -->
+            <section id="referencia-de-archivos">
+                <h2>7. Referencia de Archivos</h2>
+                <pre class="file-tree"><code>SIMONKYS_Web/
+  index.html
+  fuentes/
+    Documentacion_SIMONKYS.docx
+    Documentacion_SIMONKYS.md
+  assets/
+	css/
+	img/
+	js/
+   
+PA5IM9_20271_Equipo1/
+  PA5IM9_20271_Equipo1.slnx       ← Archivo de solucion VS 
+  PA5IM9_20271_Equipo1/
+    PA5IM9_20271_Equipo1.csproj    ← Archivo de proyecto VS
+    MauiProgram.cs                 ← Archivo de ejecucion
+    App.xaml                       ←
+      App.xaml.cs
+    AppShell.xaml                  ←
+      AppShell.xaml.cs
+    Controles * /                  ← Todos los controles personalizados
+    Entidades/                     ← Clases sin Logica propia
+    Modulos/                       ← Clases que representan los sistemas
+    Resources * /
+      AppIcon/     ← Icono de programa en compilacion
+      Fonts/       ← Fuentes de texto
+      Images/      ← Imagenes exclusivas utilizadas en la aplicacion
+      Raw/         ← Recursos compilados
+      Splash/      ← Animacion al inicar la aplicacion
+      Styles/      ← Estilos personalizados
+    Vistas * /                     ← Pestañas visuales de la aplicacion</code></pre>
+            </section>
+
+        </article>
+    </main>
+
+    <!-- FOOTER CORPORATIVO SIMONKYS -->
+    <footer class="simonkys-footer">
+        <div class="container footer-content">
+            <p><strong>SIMONKYS Tech Documentation</strong> © <span id="footerYear">2026</span></p>
+            <p>Acceso exclusivo para el equipo de desarrollo autorizado.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
